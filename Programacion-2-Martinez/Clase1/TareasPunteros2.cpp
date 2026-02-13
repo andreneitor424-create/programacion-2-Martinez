@@ -109,7 +109,7 @@ void llenarEstudiantes(Escuela& escuela) {
    {
   cout<<"-----INFORMACION DEL ESTUDIANTE-----"<< i + 1 <<endl;
    
-    cout<<'Ingrese su ID:'<<endl;
+    cout<<"Ingrese su ID:"<<endl;
     cin>>escuela.estudiantes[1].id;   
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
