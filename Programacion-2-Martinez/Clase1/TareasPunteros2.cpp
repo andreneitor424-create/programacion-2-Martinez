@@ -235,19 +235,38 @@ float calcularPromedioGeneral(const Escuela& escuela) {
 
 // Busca un estudiante por id y retorna su indice
 int buscarEstudiantePorId(const Escuela& escuela, int id) {
-    // TODO: Implementar esta funcion
     // - Verificar que escuela.estudiantes no sea nullptr
+    if (escuela.estudiantes == nullptr)
+    {
+    return-1;
+    }
     // - Recorrer estudiantes y comparar id
+    for (int i = 0; i < escuela.cantidadEstudiantes; i++)
+    {
+        if (escuela.estudiantes[i].id == id )
+        {
+        return i;
+        }
+        
+    }
+    
     // - Retornar indice o -1 si no existe
     return -1; // Placeholder
 }
 
 // Libera la memoria de la escuela
 void liberarEscuela(Escuela& escuela) {
-    // TODO: Implementar esta funcion
     // - Liberar estudiantes y materias con delete[]
+    delete[] escuela.estudiantes;
+    delete[] escuela.materias;
     // - Asignar nullptr a ambos punteros
+    escuela.estudiantes = nullptr;
+    escuela.materias = nullptr;
     // - Poner cantidades en 0
+    escuela.cantidadEstudiantes = 0;
+    escuela.cantidadMaterias = 0;
+
+    cout << "Memoria limpiada correctamente, saliendo" << endl;
 }
 
 // Muestra el menu principal
